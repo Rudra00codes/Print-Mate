@@ -10,8 +10,9 @@ export function middleware(request: NextRequest) {
     default-src 'self';
     script-src 'self' 'unsafe-inline' 'unsafe-eval';
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data:;
+    img-src 'self' blob: data: https://tor.cloud.appwrite.io https://cloud.appwrite.io;
     font-src 'self' data:;
+    connect-src 'self' https://tor.cloud.appwrite.io https://cloud.appwrite.io;
     object-src 'none';
     base-uri 'self';
     form-action 'self';
