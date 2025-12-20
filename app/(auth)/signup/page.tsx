@@ -32,7 +32,7 @@ export default function SignupPage() {
 
             // 3. Update Global State & Redirect
             await checkUser();
-            router.push("/");
+            router.replace("/");
         } catch (err: any) {
             setError(err.message || "Failed to create account. Please try again.");
         } finally {

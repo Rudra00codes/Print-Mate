@@ -24,7 +24,7 @@ export default function LoginPage() {
         try {
             await account.createEmailPasswordSession(email, password);
             await checkUser();
-            router.push("/");
+            router.replace("/");
         } catch (err: any) {
             setError(err.message || "Something went wrong. Please try again.");
         } finally {
