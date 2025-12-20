@@ -24,6 +24,11 @@ const NavItem = ({ href, icon: Icon, label }: { href: string; icon: any; label: 
 };
 
 export const BottomNav = () => {
+    const pathname = usePathname();
+
+    // Hide bottom nav on auth pages
+    if (pathname === "/login" || pathname === "/signup") return null;
+
     return (
         <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 bg-surface/80 border-t border-glass-border backdrop-blur-glass flex items-center justify-around px-2 md:hidden">
             <NavItem href="/" icon={Home} label="Home" />

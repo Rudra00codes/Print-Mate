@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 import { BottomNav } from "@/components/layout/BottomNav";
+import { AuthProvider } from "@/context/AuthContext";
 
 export default function RootLayout({
     children,
@@ -34,10 +35,12 @@ export default function RootLayout({
                     jetbrains.variable
                 )}
             >
-                <main className="relative flex min-h-screen flex-col">
-                    {children}
-                </main>
-                <BottomNav />
+                <AuthProvider>
+                    <main className="relative flex min-h-screen flex-col">
+                        {children}
+                    </main>
+                    <BottomNav />
+                </AuthProvider>
             </body>
         </html>
     );

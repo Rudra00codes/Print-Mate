@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
     return (
         <div className="flex flex-col items-center justify-center min-h-screen px-4 dot-grid-bg">
@@ -17,12 +19,12 @@ export default function Home() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto pt-6">
-                    <button className="btn-primary text-lg">
+                    <Link href="/order" className="btn-primary text-lg text-center flex items-center justify-center">
                         Start Printing
-                    </button>
-                    <button className="inline-flex items-center justify-center rounded-full border border-glass-border bg-transparent px-6 py-3 text-lg font-medium text-white transition-all hover:bg-glass">
+                    </Link>
+                    <Link href="/how-it-works" className="inline-flex items-center justify-center rounded-full border border-glass-border bg-transparent px-6 py-3 text-lg font-medium text-white transition-all hover:bg-glass">
                         How it works
-                    </button>
+                    </Link>
                 </div>
             </section>
 
