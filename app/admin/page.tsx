@@ -66,20 +66,20 @@ export default function AdminDashboard() {
     }, []);
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 overflow-x-hidden pb-32 md:pb-10">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
-                    <h1 className="text-4xl font-black text-white tracking-tighter uppercase italic">Dashboard</h1>
-                    <p className="text-slate-400">Real-time overview of campus printing operations.</p>
+                    <h1 className="text-3xl md:text-4xl font-black text-white tracking-tighter uppercase italic">Dashboard</h1>
+                    <p className="text-slate-400 text-sm md:text-base">Real-time overview of campus printing operations.</p>
                 </div>
-                <div className="flex items-center space-x-3">
+                <div className="flex items-center space-x-3 w-full md:w-auto">
                     <button
                         onClick={fetchStats}
-                        className="px-4 py-2 bg-glass border border-glass-border text-white text-xs font-bold rounded-full hover:bg-white/10 transition-all uppercase tracking-widest"
+                        className="flex-1 md:flex-none px-6 py-3 bg-glass border border-glass-border text-white text-[10px] font-bold rounded-full hover:bg-white/10 transition-all uppercase tracking-widest"
                     >
                         Refresh Data
                     </button>
-                    <div className="px-4 py-2 bg-secondary/10 text-secondary rounded-full text-xs font-bold border border-secondary/20 flex items-center">
+                    <div className="px-6 py-3 bg-secondary/10 text-secondary rounded-full text-[10px] font-bold border border-secondary/20 flex items-center shrink-0">
                         <div className="w-2 h-2 bg-secondary rounded-full animate-pulse mr-2" />
                         SYSTEM LIVE
                     </div>
@@ -87,7 +87,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Stats Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
                 <StatCard icon={Package} label="Total Orders" value={stats.total.toString()} color="bg-primary" />
                 <StatCard icon={Clock} label="Pending" value={stats.pending.toString()} color="bg-amber-500" />
                 <StatCard icon={CheckCircle} label="Delivered" value={stats.delivered.toString()} color="bg-secondary" />
@@ -96,9 +96,9 @@ export default function AdminDashboard() {
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                 {/* Active Order Queue */}
-                <div className="lg:col-span-3 space-y-6">
+                <div className="lg:col-span-3 space-y-6 overflow-hidden">
                     <div className="flex items-center justify-between">
-                        <h3 className="font-black text-white uppercase tracking-widest flex items-center italic">
+                        <h3 className="font-black text-white uppercase tracking-widest flex items-center italic text-sm md:text-base">
                             <AlertCircle size={20} className="mr-3 text-primary" />
                             Active Order Queue
                         </h3>

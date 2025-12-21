@@ -44,18 +44,18 @@ export default function AdminLayout({
     }
 
     return (
-        <div className="min-h-screen bg-background">
-            <header className="h-16 border-b border-glass-border bg-surface/50 backdrop-blur-glass flex items-center justify-between px-6">
+        <div className="min-h-screen bg-background overflow-x-hidden">
+            <header className="h-16 border-b border-glass-border bg-surface/50 backdrop-blur-glass flex items-center justify-between px-4 md:px-6">
                 <div className="flex items-center space-x-2">
                     <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-black font-black italic">A</div>
-                    <span className="font-bold text-white uppercase tracking-tighter">Admin Panel</span>
+                    <span className="font-bold text-white uppercase tracking-tighter text-sm md:text-base">Admin Panel</span>
                 </div>
-                <div className="flex items-center space-x-4">
-                    <span className="text-xs text-slate-500">{user.email}</span>
-                    <Link href="/profile" className="text-xs text-primary hover:underline font-bold">PROFILE</Link>
+                <div className="flex items-center space-x-3 md:space-x-4">
+                    <span className="text-[10px] md:text-xs text-slate-500 truncate max-w-[100px] md:max-w-none">{user.email}</span>
+                    <Link href="/profile" className="text-[10px] md:text-xs text-primary hover:underline font-bold shrink-0">PROFILE</Link>
                 </div>
             </header>
-            <main className="p-6 pb-24 md:pb-6">
+            <main className="p-4 md:p-8 pb-32 md:pb-8">
                 {children}
             </main>
         </div>

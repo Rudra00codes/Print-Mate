@@ -82,15 +82,15 @@ export const AdminOrderList = () => {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 overflow-hidden">
             {/* Filter Bar */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
-                <div className="flex items-center space-x-2 bg-glass p-1 rounded-2xl border border-glass-border">
+            <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center w-full">
+                <div className="flex items-center space-x-1 bg-glass p-1 rounded-2xl border border-glass-border overflow-x-auto w-full sm:w-auto no-scrollbar">
                     {["ALL", "PENDING", "PROCESSING", "READY", "DELIVERED"].map((f) => (
                         <button
                             key={f}
                             onClick={() => setFilter(f)}
-                            className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${filter === f ? "bg-primary text-black" : "text-slate-500 hover:text-white"
+                            className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${filter === f ? "bg-primary text-black" : "text-slate-500 hover:text-white"
                                 }`}
                         >
                             {f}
@@ -98,12 +98,12 @@ export const AdminOrderList = () => {
                     ))}
                 </div>
 
-                <div className="relative group w-full sm:w-auto">
+                <div className="relative group w-full sm:w-64">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-hover:text-primary transition-colors" size={16} />
                     <input
                         type="text"
                         placeholder="Search IDs or Locations..."
-                        className="bg-surface border border-glass-border rounded-2xl pl-12 pr-6 py-3 text-sm focus:border-primary outline-none transition-all w-full md:w-64"
+                        className="bg-surface border border-glass-border rounded-2xl pl-12 pr-6 py-3 text-sm focus:border-primary outline-none transition-all w-full"
                     />
                 </div>
             </div>
