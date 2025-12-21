@@ -11,7 +11,7 @@ export const client = new Client();
 
 client
     .setEndpoint(endpoint || "https://cloud.appwrite.io/v1")
-    .setProject(projectId || "");
+    .setProject(projectId || "69344c16003c6cf01b23");
 
 export const account = new Account(client);
 export const databases = new Databases(client);
