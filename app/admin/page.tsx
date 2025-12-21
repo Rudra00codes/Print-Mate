@@ -1,5 +1,13 @@
 "use client";
 
+import React, { useEffect, useState } from "react";
+import {
+    databases,
+    DATABASE_ID,
+    ORDERS_COLLECTION_ID
+} from "@/lib/appwrite";
+import { Query } from "appwrite";
+import { AdminOrderList } from "@/components/admin/AdminOrderList";
 import {
     Package,
     Clock,
@@ -21,6 +29,42 @@ const StatCard = ({ icon: Icon, label, value, color }: { icon: any, label: strin
 );
 
 export default function AdminDashboard() {
+    const [stats, setStats] = useState({
+        total: 0,
+        pending: 0,
+        delivered: 0,
+        revenue: 0
+    });
+    const [loading, setLoading] = useState(true);
+
+    const fetchStats = async () => {
+        try {
+            const allOrders = await databases.listDocuments(
+                DATABASE_ID,
+                ORDERS_COLLECTION_ID,
+                [Query.limit(1000)]
+            );
+
+            const docs = allOrders.documents;
+            setStats({
+                total: docs.length,
+                pending: docs.filter(o => o.status === "PENDING").length,
+                delivered: docs.filter(o => o.status === "DELIVERED").length,
+                revenue: docs
+                    .filter(o => o.status === "DELIVERED")
+                    .reduce((acc, curr) => Number(acc) + Number(curr.totalAmount || 0), 0)
+            });
+        } catch (error) {
+            console.error("Failed to fetch admin stats:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchStats();
+    }, []);
+
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -29,6 +73,12 @@ export default function AdminDashboard() {
                     <p className="text-slate-400">Real-time overview of campus printing operations.</p>
                 </div>
                 <div className="flex items-center space-x-3">
+                    <button
+                        onClick={fetchStats}
+                        className="px-4 py-2 bg-glass border border-glass-border text-white text-xs font-bold rounded-full hover:bg-white/10 transition-all uppercase tracking-widest"
+                    >
+                        Refresh Data
+                    </button>
                     <div className="px-4 py-2 bg-secondary/10 text-secondary rounded-full text-xs font-bold border border-secondary/20 flex items-center">
                         <div className="w-2 h-2 bg-secondary rounded-full animate-pulse mr-2" />
                         SYSTEM LIVE
@@ -38,47 +88,22 @@ export default function AdminDashboard() {
 
             {/* Stats Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <StatCard icon={Package} label="Total Orders" value="128" color="bg-primary" />
-                <StatCard icon={Clock} label="Pending" value="12" color="bg-amber-500" />
-                <StatCard icon={CheckCircle} label="Delivered" value="114" color="bg-secondary" />
-                <StatCard icon={TrendingUp} label="Revenue" value="₹2,450" color="bg-blue-500" />
+                <StatCard icon={Package} label="Total Orders" value={stats.total.toString()} color="bg-primary" />
+                <StatCard icon={Clock} label="Pending" value={stats.pending.toString()} color="bg-amber-500" />
+                <StatCard icon={CheckCircle} label="Delivered" value={stats.delivered.toString()} color="bg-secondary" />
+                <StatCard icon={TrendingUp} label="Revenue" value={`₹${stats.revenue}`} color="bg-blue-500" />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {/* Recent Orders Table Shell */}
-                <div className="lg:col-span-2 glass-card p-6 border-glass-border">
-                    <div className="flex items-center justify-between mb-6">
-                        <h3 className="font-bold text-white uppercase tracking-widest text-sm flex items-center">
-                            <AlertCircle size={16} className="mr-2 text-primary" />
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                {/* Active Order Queue */}
+                <div className="lg:col-span-3 space-y-6">
+                    <div className="flex items-center justify-between">
+                        <h3 className="font-black text-white uppercase tracking-widest flex items-center italic">
+                            <AlertCircle size={20} className="mr-3 text-primary" />
                             Active Order Queue
                         </h3>
-                        <button className="text-[10px] font-bold text-primary hover:underline uppercase tracking-widest">View All</button>
                     </div>
-
-                    <div className="space-y-4">
-                        {[1, 2, 3, 4, 5].map((i) => (
-                            <div key={i} className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-glass-border transition-all group">
-                                <div className="flex items-center space-x-4">
-                                    <div className="w-10 h-10 rounded-full bg-glass flex items-center justify-center text-slate-400 group-hover:text-primary transition-colors">
-                                        <Package size={20} />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm font-bold text-white">#ORD-290{i}</p>
-                                        <p className="text-xs text-slate-500">Block C • 2 mins ago</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center space-x-4">
-                                    <div className="text-right hidden sm:block">
-                                        <p className="text-sm font-bold text-white">₹48.00</p>
-                                        <p className="text-[10px] text-slate-500 uppercase tracking-widest">B&W • 12 pgs</p>
-                                    </div>
-                                    <span className="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full text-[10px] font-bold border border-amber-500/20 uppercase tracking-widest">
-                                        PENDING
-                                    </span>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                    <AdminOrderList />
                 </div>
 
                 {/* Quick Actions & System Info */}
