@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ChevronLeft, Loader2, CheckCircle2, FileText, MapPin, ReceiptText } from "lucide-react";
 import { databases, DATABASE_ID, account } from "@/lib/appwrite";
+import { OrderSchema } from "@/lib/validation";
 import { ID } from "appwrite";
 import { useRouter } from "next/navigation";
 
@@ -45,15 +46,28 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({ orderData, onBack })
         try {
             const user = await account.get();
 
-            const payload = {
+            const orderPayload = {
                 userId: user.$id,
-                files: JSON.stringify(orderData.files),
-                printType: orderData.options.printType,
+                files: orderData.files.map(f => ({
+                    id: f.$id || f.id,
+                    name: f.name,
+                    size: f.size,
+                    type: f.type,
+                })),
+                printType: orderData.options.printType === "B&W" ? "BW" : "COLOR",
                 copies: orderData.options.copies,
-                sides: orderData.options.sides,
+                sides: orderData.options.sides.toUpperCase() as "SINGLE" | "DOUBLE",
                 totalAmount: totalAmount,
                 location: orderData.location,
-                status: "pending",
+                status: "PENDING",
+            };
+
+            // Zod Validation
+            const validatedData = OrderSchema.parse(orderPayload);
+
+            const payloadForAppwrite = {
+                ...validatedData,
+                files: JSON.stringify(validatedData.files),
                 createdAt: new Date().toISOString(),
             };
 
@@ -61,7 +75,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({ orderData, onBack })
                 DATABASE_ID,
                 "orders", // Collection ID
                 ID.unique(),
-                payload
+                payloadForAppwrite
             );
 
             setIsSuccess(true);
