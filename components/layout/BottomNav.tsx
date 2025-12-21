@@ -28,8 +28,8 @@ export const BottomNav = () => {
     const pathname = usePathname();
     const { isAdmin } = useAuth();
 
-    // Hide bottom nav on auth pages
-    if (pathname === "/login" || pathname === "/signup") return null;
+    // Hide bottom nav on auth pages or for admins
+    if (pathname === "/login" || pathname === "/signup" || isAdmin) return null;
 
     return (
         <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 bg-surface/80 border-t border-glass-border backdrop-blur-glass flex items-center justify-around px-2 md:hidden">

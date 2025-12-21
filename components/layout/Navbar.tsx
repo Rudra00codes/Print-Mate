@@ -30,8 +30,8 @@ export const Navbar = () => {
     const pathname = usePathname();
     const { isAdmin, user } = useAuth();
 
-    // Hide Navbar on auth pages
-    if (pathname === "/login" || pathname === "/signup") return null;
+    // Hide Navbar on auth pages or for admins
+    if (pathname === "/login" || pathname === "/signup" || isAdmin) return null;
 
     return (
         <header className="fixed top-0 left-0 right-0 z-50 h-20 bg-surface/40 border-b border-glass-border backdrop-blur-glass hidden md:flex items-center justify-between px-8 lg:px-16 animate-in fade-in slide-in-from-top-4 duration-500">

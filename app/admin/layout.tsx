@@ -11,7 +11,7 @@ export default function AdminLayout({
 }: {
     children: React.ReactNode;
 }) {
-    const { user, isAdmin, loading } = useAuth();
+    const { user, isAdmin, loading, logout } = useAuth();
     const router = useRouter();
 
     useEffect(() => {
@@ -52,10 +52,15 @@ export default function AdminLayout({
                 </div>
                 <div className="flex items-center space-x-3 md:space-x-4">
                     <span className="text-[10px] md:text-xs text-slate-500 truncate max-w-[100px] md:max-w-none">{user.email}</span>
-                    <Link href="/profile" className="text-[10px] md:text-xs text-primary hover:underline font-bold shrink-0">PROFILE</Link>
+                    <button
+                        onClick={logout}
+                        className="text-[10px] md:text-xs text-destructive hover:underline font-bold shrink-0 uppercase tracking-widest"
+                    >
+                        LOGOUT
+                    </button>
                 </div>
             </header>
-            <main className="p-4 md:p-8 pb-32 md:pb-8">
+            <main className="p-4 md:p-8">
                 {children}
             </main>
         </div>

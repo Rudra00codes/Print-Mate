@@ -16,14 +16,14 @@ import {
 
 export default function Home() {
     return (
-        <div className="relative flex flex-col items-center min-h-screen px-4 overflow-x-hidden dot-grid-bg scroll-smooth">
+        <div className="relative flex flex-col items-center min-h-screen px-2 overflow-x-hidden dot-grid-bg scroll-smooth">
             {/* Dynamic Background Elements */}
             <div className="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 blur-[130px] rounded-full -z-10 animate-pulse-slow" />
             <div className="fixed bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/15 blur-[130px] rounded-full -z-10 animate-pulse-slow delay-1000" />
 
             {/* Hero Section */}
-            <section className="flex flex-col items-center text-center space-y-8 max-w-4xl z-10 pt-32 pb-20 md:pt-48 md:pb-32">
-                <div className="inline-flex items-center rounded-full border border-glass-border bg-glass/40 backdrop-blur-glass px-4 py-1.5 text-xs font-semibold text-primary animate-float">
+            <section className="flex flex-col items-center text-center space-y-8 max-w-4xl z-10 pt-3 pb-16 md:pt-40 md:pb-32">
+                <div className="inline-flex items-center rounded-full border border-glass-border bg-glass/40 backdrop-blur-glass px-2 py-1.5 text-xs font-semibold text-primary animate-float">
                     <Sparkles size={14} className="mr-2 text-primary" />
                     <span>Launching at Amity University</span>
                     <div className="ml-2 h-4 w-[1px] bg-glass-border mx-2" />
@@ -251,7 +251,7 @@ export default function Home() {
                 <h2 className="text-5xl md:text-7xl font-bold text-white tracking-tighter">Ready to print?</h2>
                 <Link
                     href="/order"
-                    className="inline-flex items-center justify-center bg-white text-black px-16 py-6 rounded-full text-2xl font-black transition-all hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.2)]"
+                    className="inline-flex items-center justify-center bg-white text-black px-8 py-6 rounded-full text-2xl font-black transition-all hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.2)]"
                 >
                     Get Started Now
                     <ChevronRight className="ml-2 w-8 h-8" />
@@ -260,7 +260,7 @@ export default function Home() {
             </section>
 
             {/* Footer */}
-            <footer className="w-full max-w-6xl z-10 py-10 border-t border-glass-border flex flex-col md:flex-row justify-between items-center gap-6 pb-24 md:pb-10">
+            <footer className="w-full max-w-6xl z-10 py-10 border-t border-glass-border flex flex-col md:flex-row justify-between items-center gap-6 pb-8 md:pb-4">
                 <div className="flex items-center space-x-2">
                     <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-black">
                         <Printer size={16} strokeWidth={3} />
