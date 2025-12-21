@@ -23,8 +23,9 @@ export default function LoginPage() {
 
         try {
             await account.createEmailPasswordSession(email, password);
-            await checkUser();
-            router.replace("/");
+            const user = await checkUser();
+            // If user is admin, redirect to admin dashboard, else home
+            router.replace(user?.labels?.includes("admin") ? "/admin" : "/");
         } catch (err: any) {
             setError(err.message || "Something went wrong. Please try again.");
         } finally {

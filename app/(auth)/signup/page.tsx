@@ -31,8 +31,8 @@ export default function SignupPage() {
             await account.createEmailPasswordSession(email, password);
 
             // 3. Update Global State & Redirect
-            await checkUser();
-            router.replace("/");
+            const user = await checkUser();
+            router.replace(user?.labels?.includes("admin") ? "/admin" : "/");
         } catch (err: any) {
             setError(err.message || "Failed to create account. Please try again.");
         } finally {

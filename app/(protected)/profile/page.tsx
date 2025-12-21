@@ -9,7 +9,7 @@ import { User, Mail, Shield, LogOut, Settings, Package, History, ChevronRight, A
 import { cn } from "@/lib/utils";
 
 export default function ProfilePage() {
-  const { user, logout } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
   const router = useRouter();
   const [stats, setStats] = useState({ totalOrders: 0, completedOrders: 0 });
   const [loading, setLoading] = useState(true);
@@ -51,42 +51,68 @@ export default function ProfilePage() {
             <User size={48} />
           </div>
           <div className="absolute bottom-1 right-1 w-6 h-6 bg-secondary rounded-full border-2 border-background flex items-center justify-center text-black">
-            <Check size={12} strokeWidth={4} />
+            <Shield size={12} strokeWidth={4} />
           </div>
         </div>
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white">{user.name}</h1>
-          <p className="text-slate-500 text-sm flex items-center justify-center space-x-2 mt-1">
-            <Mail size={14} />
-            <span>{user.email}</span>
-          </p>
+          <div className="flex items-center justify-center space-x-2 mt-1">
+            <p className="text-slate-500 text-sm flex items-center space-x-2">
+              <Mail size={14} />
+              <span>{user.email}</span>
+            </p>
+            {isAdmin && (
+              <span className="px-2 py-0.5 bg-primary/10 text-primary rounded-full text-[10px] font-black uppercase tracking-widest border border-primary/20">
+                ADMIN
+              </span>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Stats Bento Grid */}
-      <div className="grid grid-cols-2 gap-4">
-        <div className="glass-card p-5 border-glass-border flex flex-col space-y-2">
-          <div className="flex items-center space-x-2 text-primary">
-            <Package size={18} />
-            <span className="text-[10px] font-bold uppercase tracking-widest">Total Prints</span>
+      {isAdmin ? (
+        <div className="glass-card p-6 border-primary/30 bg-primary/5 flex flex-col space-y-4 animate-in slide-in-from-bottom-2 duration-500">
+          <div className="flex items-center space-x-3 text-primary">
+            <Activity size={24} />
+            <h3 className="font-bold uppercase tracking-widest text-sm italic">Admin Access Active</h3>
           </div>
-          <p className="text-3xl font-bold text-white">{stats.totalOrders}</p>
-        </div>
-        <div className="glass-card p-5 border-glass-border flex flex-col space-y-2">
-          <div className="flex items-center space-x-2 text-secondary">
-            <Activity size={18} />
-            <span className="text-[10px] font-bold uppercase tracking-widest">Success Rate</span>
-          </div>
-          <p className="text-3xl font-bold text-white">
-            {stats.totalOrders > 0 ? Math.round((stats.completedOrders / stats.totalOrders) * 100) : 0}%
+          <p className="text-xs text-slate-400 leading-relaxed">
+            You are logged in as a system administrator. Tap below to manage orders and monitor campus operations.
           </p>
+          <button
+            onClick={() => router.push("/admin")}
+            className="w-full py-4 bg-primary text-black font-black uppercase tracking-tighter text-lg rounded-xl flex items-center justify-center group"
+          >
+            Open Dashboard
+            <ChevronRight className="ml-2 transition-transform group-hover:translate-x-1" />
+          </button>
         </div>
-      </div>
+      ) : (
+        /* Stats Bento Grid */
+        <div className="grid grid-cols-2 gap-4">
+          <div className="glass-card p-5 border-glass-border flex flex-col space-y-2">
+            <div className="flex items-center space-x-2 text-primary">
+              <Package size={18} />
+              <span className="text-[10px] font-bold uppercase tracking-widest">Total Prints</span>
+            </div>
+            <p className="text-3xl font-bold text-white">{stats.totalOrders}</p>
+          </div>
+          <div className="glass-card p-5 border-glass-border flex flex-col space-y-2">
+            <div className="flex items-center space-x-2 text-secondary">
+              <Activity size={18} />
+              <span className="text-[10px] font-bold uppercase tracking-widest">Success Rate</span>
+            </div>
+            <p className="text-3xl font-bold text-white">
+              {stats.totalOrders > 0 ? Math.round((stats.completedOrders / stats.totalOrders) * 100) : 0}%
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Account Settings Menu */}
       <div className="space-y-3">
         <p className="text-[10px] uppercase font-bold text-slate-500 tracking-wider px-2">Account Settings</p>
-        
+
         <div className="glass-card overflow-hidden border-glass-border">
           <button className="w-full flex items-center justify-between p-4 hover:bg-white/5 transition-colors text-left group">
             <div className="flex items-center space-x-4">
@@ -139,7 +165,7 @@ export default function ProfilePage() {
           <span>Sign Out</span>
         </button>
       </div>
-      
+
       <p className="text-center text-[10px] text-slate-600 uppercase tracking-[0.2em]">
         PrintMate v0.1.0 • Secure Session
       </p>

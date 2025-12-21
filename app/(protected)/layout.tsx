@@ -10,14 +10,19 @@ export default function ProtectedLayout({
 }: {
     children: React.ReactNode;
 }) {
-    const { user, loading } = useAuth();
+    const { user, isAdmin, loading } = useAuth();
     const router = useRouter();
 
     useEffect(() => {
-        if (!loading && !user) {
-            router.replace("/login");
+        if (!loading) {
+            if (!user) {
+                router.replace("/login");
+            } else if (isAdmin) {
+                // Admins should not be in the student-facing protected area
+                router.replace("/admin");
+            }
         }
-    }, [user, loading, router]);
+    }, [user, isAdmin, loading, router]);
 
     if (loading) {
         return (

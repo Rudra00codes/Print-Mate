@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, PlusSquare, FileText, User, Printer } from "lucide-react";
+import { Home, PlusSquare, FileText, User, Printer, LayoutDashboard } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/context/AuthContext";
 
 const NavItem = ({ href, icon: Icon, label }: { href: string; icon: any; label: string }) => {
     const pathname = usePathname();
@@ -27,6 +28,7 @@ const NavItem = ({ href, icon: Icon, label }: { href: string; icon: any; label: 
 
 export const Navbar = () => {
     const pathname = usePathname();
+    const { isAdmin, user } = useAuth();
 
     // Hide Navbar on auth pages
     if (pathname === "/login" || pathname === "/signup") return null;
@@ -44,18 +46,28 @@ export const Navbar = () => {
 
             <nav className="flex items-center space-x-2 bg-glass/20 border border-glass-border p-1.5 rounded-full">
                 <NavItem href="/" icon={Home} label="Home" />
-                <NavItem href="/order" icon={PlusSquare} label="Order" />
-                <NavItem href="/my-orders" icon={FileText} label="Orders" />
+
+                {isAdmin ? (
+                    <NavItem href="/admin" icon={LayoutDashboard} label="Dashboard" />
+                ) : (
+                    <>
+                        <NavItem href="/order" icon={PlusSquare} label="Order" />
+                        <NavItem href="/my-orders" icon={FileText} label="Orders" />
+                    </>
+                )}
+
                 <NavItem href="/profile" icon={User} label="Profile" />
             </nav>
 
             <div className="flex items-center">
-                <Link
-                    href="/order"
-                    className="btn-primary text-sm px-6 py-2 shadow-none hover:shadow-[0_0_15px_rgba(245,158,11,0.3)]"
-                >
-                    Quick Print
-                </Link>
+                {!isAdmin && (
+                    <Link
+                        href="/order"
+                        className="btn-primary text-sm px-6 py-2 shadow-none hover:shadow-[0_0_15px_rgba(245,158,11,0.3)]"
+                    >
+                        Quick Print
+                    </Link>
+                )}
             </div>
         </header>
     );
