@@ -74,7 +74,12 @@ export default function OrderPage() {
                 {currentStep === "UPLOAD" && (
                     <FileUpload
                         onNext={(files) => {
-                            setOrderData((prev) => ({ ...prev, files }));
+                            const totalPages = files.reduce((acc, f) => acc + (f.pages || 0), 0);
+                            setOrderData((prev) => ({
+                                ...prev,
+                                files,
+                                options: { ...prev.options, pages: totalPages }
+                            }));
                             nextStep();
                         }}
                     />

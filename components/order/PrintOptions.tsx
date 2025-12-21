@@ -84,6 +84,16 @@ export const PrintOptions: React.FC<PrintOptionsProps> = ({ data, onBack, onNext
                     </div>
                 </div>
 
+                {/* Pages Display */}
+                <div className="flex items-center justify-between glass-card p-4 border-glass-border bg-white/5">
+                    <div>
+                        <p className="font-bold text-white uppercase text-[10px] tracking-widest mb-1 opacity-50">Detected Content</p>
+                        <p className="text-sm font-medium text-white flex items-center">
+                            <span className="text-primary mr-2 font-black italic">{options.pages}</span> Total Pages detected from files
+                        </p>
+                    </div>
+                </div>
+
                 {/* Copies Selection */}
                 <div className="flex items-center justify-between glass-card p-4 border-glass-border">
                     <div>

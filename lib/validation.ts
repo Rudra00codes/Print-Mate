@@ -7,6 +7,7 @@ export const OrderSchema = z.object({
         name: z.string(),
         size: z.number(),
         type: z.string(),
+        pages: z.number().optional(),
     })).min(1, "At least one file is required"),
     printType: z.enum(["BW", "COLOR"]),
     copies: z.number().min(1, "Minimum 1 copy is required"),

@@ -53,6 +53,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({ orderData, onBack })
                     name: f.name,
                     size: f.size,
                     type: f.type,
+                    pages: f.pages,
                 })),
                 printType: orderData.options.printType === "B&W" ? "BW" : "COLOR",
                 copies: orderData.options.copies,
@@ -139,6 +140,8 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({ orderData, onBack })
                         <span className="text-white text-right font-medium">{orderData.options.printType}</span>
                         <span className="text-slate-500">Sides:</span>
                         <span className="text-white text-right font-medium">{orderData.options.sides} Sided</span>
+                        <span className="text-slate-500">Pages:</span>
+                        <span className="text-white text-right font-medium">{orderData.options.pages} {orderData.options.pages < MIN_PAGES ? "(Billed as 5)" : ""}</span>
                         <span className="text-slate-500">Copies:</span>
                         <span className="text-white text-right font-medium">{orderData.options.copies}</span>
                     </div>

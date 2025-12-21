@@ -5,6 +5,7 @@ import { Upload, File, X, Loader2, AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { storage, STORAGE_BUCKET_ID } from "@/lib/appwrite";
 import { ID } from "appwrite";
+import { PDFDocument } from "pdf-lib";
 
 interface FileUploadProps {
     onNext: (files: any[]) => void;
@@ -52,6 +53,18 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onNext }) => {
         setFiles((prev) => prev.filter((_, i) => i !== index));
     };
 
+    const getPdfPageCount = async (file: File) => {
+        if (file.type !== "application/pdf") return 1;
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
+            return pdfDoc.getPageCount();
+        } catch (e) {
+            console.error("Error reading PDF pages:", e);
+            return 1;
+        }
+    };
+
     const handleUpload = async () => {
         if (files.length === 0) return;
         setIsUploading(true);
@@ -60,6 +73,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onNext }) => {
         try {
             const uploadedFiles = await Promise.all(
                 files.map(async (file) => {
+                    const pageCount = await getPdfPageCount(file);
                     const response = await storage.createFile(
                         STORAGE_BUCKET_ID,
                         ID.unique(),
@@ -70,6 +84,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onNext }) => {
                         name: response.name,
                         type: file.type,
                         size: response.sizeOriginal,
+                        pages: pageCount,
                     };
                 })
             );
