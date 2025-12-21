@@ -66,7 +66,7 @@ export default function AdminDashboard() {
     }, []);
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 overflow-x-hidden pb-32 md:pb-10">
+        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 overflow-x-hidden">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <h1 className="text-3xl md:text-4xl font-black text-white tracking-tighter uppercase italic">Dashboard</h1>
