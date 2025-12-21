@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronLeft, Loader2, CheckCircle2, FileText, MapPin, ReceiptText } from "lucide-react";
-import { databases, DATABASE_ID, account } from "@/lib/appwrite";
+import { databases, DATABASE_ID, ORDERS_COLLECTION_ID, account } from "@/lib/appwrite";
 import { OrderSchema } from "@/lib/validation";
 import { ID } from "appwrite";
 import { useRouter } from "next/navigation";
@@ -73,7 +73,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({ orderData, onBack })
 
             await databases.createDocument(
                 DATABASE_ID,
-                "orders", // Collection ID
+                ORDERS_COLLECTION_ID,
                 ID.unique(),
                 payloadForAppwrite
             );

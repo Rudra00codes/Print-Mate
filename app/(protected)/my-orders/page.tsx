@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { databases, DATABASE_ID, account } from "@/lib/appwrite";
+import { databases, DATABASE_ID, ORDERS_COLLECTION_ID, account } from "@/lib/appwrite";
 import { Query, Models } from "appwrite";
 import { FileText, Clock, MapPin, Loader2, PackageOpen } from "lucide-react";
 
@@ -14,7 +14,7 @@ export default function MyOrdersPage() {
             const user = await account.get();
             const response = await databases.listDocuments(
                 DATABASE_ID,
-                "orders",
+                ORDERS_COLLECTION_ID,
                 [Query.equal("userId", user.$id), Query.orderDesc("createdAt")]
             );
             setOrders(response.documents);
